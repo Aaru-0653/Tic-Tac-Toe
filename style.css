@@ -1,80 +1,379 @@
- @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+:root {
+  --bg-primary: linear-gradient(135deg, #1e3c72, #2a5298);
+  --bg-secondary: rgba(255, 255, 255, 0.1);
+  --bg-hover: rgba(255, 255, 255, 0.2);
+  --text-primary: #fff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --cell-bg: rgba(255, 255, 255, 0.1);
+  --winner-bg: #28a745;
+  --accent: linear-gradient(135deg, #ff416c, #ff4b2b);
+  --shadow: rgba(0, 0, 0, 0.3);
+}
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      color: #fff;
-    }
+[data-theme="light"] {
+  --bg-primary: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  --bg-secondary: rgba(0, 0, 0, 0.05);
+  --bg-hover: rgba(0, 0, 0, 0.1);
+  --text-primary: #333;
+  --text-secondary: rgba(0, 0, 0, 0.7);
+  --cell-bg: rgba(255, 255, 255, 0.8);
+  --shadow: rgba(0, 0, 0, 0.15);
+}
 
-    .game-container {
-      text-align: center;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    h1 {
-      margin-bottom: 15px;
-    }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  transition: background 0.5s ease;
+}
 
-    .board {
-      display: grid;
-      grid-template-columns: repeat(3, 100px);
-      grid-template-rows: repeat(3, 100px);
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
+.app {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
 
-    .cell {
-      width: 100px;
-      height: 100px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 15px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 2.5rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      user-select: none;
-    }
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
 
-    .cell:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: scale(1.05);
-    }
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: var(--accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 
-    /* highlight winning cells */
-    .winner {
-      background: #28a745 !important;  /* green highlight */
-      color: #fff;
-      animation: glow 1s infinite alternate;
-    }
+.controls {
+  display: flex;
+  gap: 10px;
+}
 
-    @keyframes glow {
-      from { box-shadow: 0 0 10px #28a745; }
-      to { box-shadow: 0 0 25px #28a745, 0 0 40px #28a745; }
-    }
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
 
-    #status {
-      font-size: 1.2rem;
-      margin-bottom: 15px;
-    }
+.icon-btn:hover {
+  background: var(--bg-hover);
+  transform: scale(1.1);
+}
 
-    button {
-      padding: 10px 20px;
-      font-size: 1rem;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      background: linear-gradient(135deg, #ff416c, #ff4b2b);
-      color: #fff;
-      transition: 0.3s;
-    }
+.icon {
+  font-size: 1.2rem;
+}
 
-    button:hover {
-      transform: scale(1.1);
-    }
+.hidden {
+  display: none !important;
+}
+
+/* Settings Panel */
+.settings-panel {
+  background: var(--bg-secondary);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.setting-group {
+  margin-bottom: 15px;
+}
+
+.setting-group:last-child {
+  margin-bottom: 0;
+}
+
+.setting-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.setting-group input[type="text"],
+.setting-group select {
+  width: 100%;
+  padding: 10px 15px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--cell-bg);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+}
+
+.setting-group input[type="text"]:focus,
+.setting-group select:focus {
+  outline: none;
+  border-color: #ff416c;
+}
+
+.setting-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.setting-group label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.score {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.score.active {
+  transform: scale(1.05);
+  background: var(--bg-hover);
+  box-shadow: 0 0 20px var(--shadow);
+}
+
+.score .player-name {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+}
+
+.score .score-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.score.draw .score-value {
+  font-size: 1.4rem;
+}
+
+/* Game Container */
+.game-container {
+  text-align: center;
+}
+
+.status {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  display: inline-block;
+  backdrop-filter: blur(10px);
+}
+
+.status.winner {
+  animation: celebrate 0.5s ease infinite alternate;
+}
+
+@keyframes celebrate {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 340px;
+  margin: 0 auto 25px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  background: var(--cell-bg);
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  backdrop-filter: blur(5px);
+}
+
+.cell:hover:not(.taken) {
+  background: var(--bg-hover);
+  transform: scale(1.05);
+}
+
+.cell.taken {
+  cursor: not-allowed;
+}
+
+.cell.x {
+  color: #ff416c;
+}
+
+.cell.o {
+  color: #416cff;
+}
+
+.cell.winner {
+  background: var(--winner-bg) !important;
+  color: #fff;
+  animation: glow 1s infinite alternate, pop 0.3s ease;
+}
+
+.cell.win-line {
+  animation: winLine 0.5s ease forwards;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px var(--winner-bg); }
+  to { box-shadow: 0 0 25px var(--winner-bg), 0 0 40px var(--winner-bg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes winLine {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.cell.placed {
+  animation: place 0.2s ease;
+}
+
+@keyframes place {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px var(--shadow);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.secondary {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+button.secondary:hover {
+  background: var(--bg-hover);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 30px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .app {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .cell {
+    font-size: 2.5rem;
+  }
+
+  .scoreboard {
+    gap: 10px;
+  }
+
+  .score {
+    padding: 10px;
+  }
+
+  .score .score-value {
+    font-size: 1.4rem;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animations for new game */
+.board.shake {
+  animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}

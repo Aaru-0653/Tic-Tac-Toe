@@ -4,25 +4,91 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tic Tac Toe</title>
-    <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="game-container">
-    <h1>Tic Tac Toe ❌⭕</h1>
-    <div id="status">Player X's turn</div>
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
+  <div class="app">
+    <header>
+      <h1>Tic Tac Toe</h1>
+      <div class="controls">
+        <button id="themeToggle" class="icon-btn" title="Toggle theme">
+          <span class="icon moon">🌙</span>
+          <span class="icon sun hidden">☀️</span>
+        </button>
+        <button id="soundToggle" class="icon-btn" title="Toggle sound">
+          <span class="icon sound-on">🔊</span>
+          <span class="icon sound-off hidden">🔇</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="setting-group">
+        <label for="playerX">Player X Name:</label>
+        <input type="text" id="playerX" value="Player X" maxlength="12">
+      </div>
+      <div class="setting-group">
+        <label for="playerO">Player O Name:</label>
+        <input type="text" id="playerO" value="Player O" maxlength="12">
+      </div>
+      <div class="setting-group">
+        <label>
+          <input type="checkbox" id="vsAI">
+          Play against AI
+        </label>
+      </div>
+      <div class="setting-group ai-difficulty hidden" id="aiDifficulty">
+        <label for="difficulty">AI Difficulty:</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard (Unbeatable)</option>
+        </select>
+      </div>
     </div>
-    <button onclick="resetGame()">Reset Game</button>
+
+    <div class="scoreboard">
+      <div class="score" id="scoreX">
+        <span class="player-name">Player X</span>
+        <span class="score-value">0</span>
+      </div>
+      <div class="score draw">
+        <span>Draws</span>
+        <span class="score-value" id="draws">0</span>
+      </div>
+      <div class="score" id="scoreO">
+        <span class="player-name">Player O</span>
+        <span class="score-value">0</span>
+      </div>
+    </div>
+
+    <div class="game-container">
+      <div id="status" class="status">Player X's turn</div>
+      <div class="board" id="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+      <div class="buttons">
+        <button id="resetBtn">New Game</button>
+        <button id="resetScoreBtn" class="secondary">Reset Scores</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>Made with ❤️ | Click cells to play</p>
+    </footer>
   </div>
-  <script src="/script.js"></script>
+
+  <script src="script.js"></script>
 </body>
 </html>
